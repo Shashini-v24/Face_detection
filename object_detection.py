@@ -4,8 +4,9 @@ model = YOLO("yolo11n.pt")
 
 results = model.predict(
     source="images/img1.jpeg",
+    show = True,
     conf=0.5,
-    save=True
+    stream = True
 )
 
 print("Object detection completed!")
