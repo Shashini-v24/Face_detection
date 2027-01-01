@@ -3,7 +3,7 @@ from ultralytics import YOLO
 model = YOLO("yolo11n.pt")
 
 results = model.predict(
-    source="images/img1.jpeg",
+    source=0,
     show = True,
     conf=0.5,
     stream = True
