@@ -2,14 +2,14 @@ import cv2
 import math
 from ultralytics import YOLO
 
-# Load pose estimation model
+
 model = YOLO("yolo11n-pose.pt")
 
-# Open webcam
+
 cap = cv2.VideoCapture(0)
 
 
-# Calculate angle between three body points
+
 def calculate_angle(a, b, c):
 
     angle = math.degrees(
@@ -36,7 +36,7 @@ while True:
 
         points = result.keypoints.xy[0].cpu().numpy()
 
-        # Get important body landmarks
+        # body landmarks
         left_shoulder = points[5]
         right_shoulder = points[6]
 
@@ -92,7 +92,7 @@ while True:
             2
         )
 
-    # Display webcam
+   
     cv2.imshow("Pose Classification", frame)
 
     if cv2.waitKey(1) & 0xFF == ord('q'):
